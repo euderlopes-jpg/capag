@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Crédito</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Simulador de CAPAG</h1>
+        
+        <!-- Menu de Seleção do Tipo -->
+        <div class="selecao-tipo">
+            <h2>Selecione o perfil do tomador:</h2>
+            <button class="btn-tipo" onclick="mostrarFormulario('pf')">
+                👤 Pessoa Física
+            </button>
+            <button class="btn-tipo" onclick="mostrarFormulario('pj')">
+                🏢 Pessoa Jurídica
+            </button>
+            <button class="btn-tipo" onclick="mostrarFormulario('rural')">
+                🌾 Produtor Rural
+            </button>
+        </div>
+
+        <!-- Formulário Pessoa Física -->
+        <div id="form-pf" class="formulario" style="display: none;">
+            <h2>Simulação para Pessoa Física</h2>
+            
+            <div class="grupo-campo">
+                <label>Nome do Tomador:</label>
+                <input type="text" id="pf-nome" placeholder="Digite seu nome">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Renda Mensal (R$):</label>
+                <input type="number" id="pf-renda" placeholder="Ex: 5000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Despesas Fixas Mensais (R$):</label>
+                <input type="number" id="pf-despesas" placeholder="Ex: 2000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Valor de Parcelas de Outros Empréstimos (R$):</label>
+                <input type="number" id="pf-dividas" placeholder="Ex: 500">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Valor Desejado do Empréstimo (R$):</label>
+                <input type="number" id="pf-valor" placeholder="Ex: 10000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Prazo em Meses:</label>
+                <input type="number" id="pf-prazo" placeholder="Ex: 12">
+            </div>
+
+            <button class="btn-calcular" onclick="calcularPF()">
+                Calcular Simulação
+            </button>
+
+            <button class="btn-voltar" onclick="voltarMenu()">
+                Voltar
+            </button>
+        </div>
+
+        <!-- Formulário Pessoa Jurídica -->
+        <div id="form-pj" class="formulario" style="display: none;">
+            <h2>Simulação para Pessoa Jurídica</h2>
+            
+            <div class="grupo-campo">
+                <label>Nome do Tomador:</label>
+                <input type="text" id="pj-nome" placeholder="Nome da empresa">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Faturamento Mensal (R$):</label>
+                <input type="number" id="pj-faturamento" placeholder="Ex: 50000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Custos Operacionais Mensais (R$):</label>
+                <input type="number" id="pj-custos" placeholder="Ex: 30000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Parcelas de Empréstimos Atuais (R$):</label>
+                <input type="number" id="pj-dividas" placeholder="Ex: 2000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Valor Total do Novo Empréstimo (R$):</label>
+                <input type="number" id="pj-valor" placeholder="Ex: 50000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Prazo em Meses:</label>
+                <input type="number" id="pj-prazo" placeholder="Ex: 24">
+            </div>
+
+            <button class="btn-calcular" onclick="calcularPJ()">
+                Calcular Simulação
+            </button>
+
+            <button class="btn-voltar" onclick="voltarMenu()">
+                Voltar
+            </button>
+        </div>
+
+        <!-- Formulário Produtor Rural -->
+        <div id="form-rural" class="formulario" style="display: none;">
+            <h2>Simulação para Produtor Rural</h2>
+            
+            <div class="grupo-campo">
+                <label>Nome do Tomador:</label>
+                <input type="text" id="rural-nome" placeholder="Digite seu nome">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Receita Anual da Última Safra (R$):</label>
+                <input type="number" id="rural-receita" placeholder="Ex: 200000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Custos de Produção Anuais (R$):</label>
+                <input type="number" id="rural-custos" placeholder="Ex: 120000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Financiamentos Rurais Atuais - Parcela Mensal (R$):</label>
+                <input type="number" id="rural-dividas" placeholder="Ex: 3000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Valor Desejado do Empréstimo (R$):</label>
+                <input type="number" id="rural-valor" placeholder="Ex: 80000">
+            </div>
+
+            <div class="grupo-campo">
+                <label>Prazo em Meses:</label>
+                <input type="number" id="rural-prazo" placeholder="Ex: 36">
+            </div>
+
+            <button class="btn-calcular" onclick="calcularRural()">
+                Calcular Simulação
+            </button>
+
+            <button class="btn-voltar" onclick="voltarMenu()">
+                Voltar
+            </button>
+        </div>
+
+        <!-- Área de Resultados -->
+        <div id="resultado" class="resultado" style="display: none;">
+            <!-- Os resultados aparecerão aqui -->
+        </div>
+    </div>
+
+    <script src="calculadora.js"></script>
+</body>
+</html>
